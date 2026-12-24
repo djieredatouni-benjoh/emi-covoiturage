@@ -1,4 +1,4 @@
-"""Test de bout en bout de l'API (sans framework de test) : python tests/smoke_test.py"""
+CD """Test de bout en bout de l'API (sans framework de test) : python tests/smoke_test.py"""
 import os, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta

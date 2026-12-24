@@ -34,3 +34,4 @@ def annuler(reservation_id: int, db: Session = Depends(get_db), user: Utilisateu
     db.refresh(r)
     db.refresh(r.trajet)
     return ReservationOut(id=r.id, statut=r.statut, date_creation=r.date_creation, trajet=vers_sortie(r.trajet))
+
