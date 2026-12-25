@@ -43,3 +43,9 @@ def utilisateur_courant(
     if user is None:
         raise erreur
     return user
+
+
+def administrateur(user: Utilisateur = Depends(utilisateur_courant)) -> Utilisateur:
+    if user.role != "administrateur":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Réservé aux administrateurs")
+    return user

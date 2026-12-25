@@ -57,3 +57,14 @@ class Reservation(Base):
     date_creation: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
 
     trajet: Mapped["Trajet"] = relationship()
+
+
+class Notification(Base):
+    __tablename__ = "notification"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    destinataire_id: Mapped[int] = mapped_column(ForeignKey("utilisateur.id"), index=True)
+    type: Mapped[str] = mapped_column(String(30))
+    message: Mapped[str] = mapped_column(String(500))
+    lue: Mapped[bool] = mapped_column(default=False)
+    date_creation: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)

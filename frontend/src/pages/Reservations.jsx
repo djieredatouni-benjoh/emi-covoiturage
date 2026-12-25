@@ -33,7 +33,7 @@ export default function Reservations() {
           <div key={r.id} className="carte" style={{ gap: 8 }}>
             <span className="haut"><span>{r.trajet.ville_depart} → {r.trajet.destination}</span><span>{prix(r.trajet.prix)}</span></span>
             <span className="petit">{dateCourte(r.trajet.date_heure)} · {r.trajet.conducteur_nom}</span>
-            <span style={{ fontSize: 13, fontWeight: 600 }}>{r.statut === 'confirmee' ? 'Confirmée' : 'Annulée'}</span>
+            <span style={{ fontSize: 13, fontWeight: 600 }}>{{ confirmee: 'Confirmée', annulee: 'Annulée', annulee_conducteur: 'Annulée par le conducteur' }[r.statut] ?? r.statut}</span>
             {r.statut === 'confirmee' && <button className="btn sec" onClick={() => annuler(r)}>Annuler la réservation</button>}
           </div>
         ))}

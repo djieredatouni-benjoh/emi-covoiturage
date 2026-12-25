@@ -21,7 +21,8 @@ def inscription(data: InscriptionIn, db: Session = Depends(get_db)):
     if db.scalar(select(Utilisateur).where(Utilisateur.email == email)):
         raise HTTPException(status.HTTP_409_CONFLICT, "Un compte existe déjà avec cette adresse e-mail")
     user = Utilisateur(nom=data.nom, email=email, mot_de_passe_hache=hasher(data.mot_de_passe),
-                       ville_origine=data.ville_origine, telephone=data.telephone)
+                       ville_origine=data.ville_origine, telephone=data.telephone,
+                       role="administrateur" if email in config.ADMIN_EMAILS else "eleve")
     db.add(user)
     try:
         db.commit()
@@ -36,6 +37,9 @@ def connexion(data: ConnexionIn, db: Session = Depends(get_db)):
     user = db.scalar(select(Utilisateur).where(Utilisateur.email == data.email.lower()))
     if user is None or not verifier(data.mot_de_passe, user.mot_de_passe_hache):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "E-mail ou mot de passe incorrect")
+    if user.email in config.ADMIN_EMAILS and user.role != "administrateur":
+        user.role = "administrateur"
+        db.commit()
     return TokenOut(access_token=creer_jeton(user.id))
 
 

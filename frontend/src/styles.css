@@ -31,3 +31,11 @@ button.carte{cursor:pointer}
 nav.nav{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid var(--bord);padding-bottom:env(safe-area-inset-bottom)}
 nav.nav a{flex:1;height:60px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gris);text-decoration:none;border-top:3px solid transparent;margin-top:-1px}
 nav.nav a.active{color:var(--bleu);font-weight:700;border-top-color:var(--bleu)}
+.cloche{position:absolute;top:calc(env(safe-area-inset-top) + 22px);right:16px;color:#fff;font-size:13px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:6px}
+.entete{position:relative}
+.badge{background:#fff;color:var(--bleu);border-radius:999px;min-width:20px;height:20px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.etat{font-size:13px;font-weight:600}.etat.annule{color:var(--erreur)}.etat.ok{color:var(--ok)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1;min-width:110px;height:40px;font-size:14px}
+.btn.danger{background:#fff;color:var(--erreur);border:1px solid var(--erreur)}
+.carte.nonlue{border-left:4px solid var(--bleu)}
+.onglets.trois button{font-size:14px}
